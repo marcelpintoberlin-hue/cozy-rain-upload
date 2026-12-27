@@ -35,7 +35,7 @@
     if (used) return say('Este pedido já foi preparado nesta página.');
     if (C.video.status.privacyStatus !== 'private') return say('PARADO: o envio precisa ser privado.');
     used = true; $('go').disabled = true;
-    const s = await fetch(API + '/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+    const s = await fetch(API + '/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=false', {
       method: 'POST', cache: 'no-store', body: JSON.stringify(C.video),
       headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json; charset=UTF-8', 'X-Upload-Content-Length': String(C.bytes), 'X-Upload-Content-Type': 'video/mp4' }
     });
