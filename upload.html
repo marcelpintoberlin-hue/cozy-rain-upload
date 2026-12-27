@@ -13,8 +13,8 @@ button{font:inherit;padding:.6rem 1.1rem;margin:.3rem .6rem .3rem 0;border:1px s
 code{word-break:break-all}#st{min-height:3.2em;padding:.8rem 1rem;border-left:3px solid #e9b872;background:#182329}textarea{width:100%;box-sizing:border-box;height:6rem;background:#0b1114;color:#9fb0b6;border:1px solid #2b3a42}
 </style>
 <script src="https://accounts.google.com/gsi/client" defer></script>
-<script src="config.js" defer></script>
-<script src="upload.js" defer></script>
+<script src="config.js?v=3" defer></script>
+<script src="upload.js?v=3" defer></script>
 </head>
 <body><main>
 <h1>Envio do dono do canal</h1>
@@ -25,6 +25,8 @@ code{word-break:break-all}#st{min-height:3.2em;padding:.8rem 1rem;border-left:3p
 <p>Escolha o canal <strong>Cozy Rain Window</strong>. O Google deve avisar que o app não foi verificado. Autorizar prepara um único envio privado; nada é publicado.</p>
 <p><button id="go">Autorizar e preparar o envio</button><button id="rv" class="s">Revogar o acesso</button></p>
 <p id="st" role="status">Pronto.</p>
+<p><button id="dl" disabled>Baixar pedido cifrado (pedido.txt)</button></p>
+<p>Salve em <code>D:\1 - Cozy Rain</code>. Não recarregue nem feche esta página antes de baixar.</p>
 <p><label for="ou">Pedido cifrado (só a nuvem consegue abrir):</label></p><textarea id="ou" readonly></textarea>
 <p><a href="./">Cozy Rain Upload</a> &middot; <a href="privacy.html">Privacidade</a></p>
 </main></body></html>

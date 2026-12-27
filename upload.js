@@ -5,7 +5,7 @@
   const SCOPES = ['https://www.googleapis.com/auth/youtube.readonly', 'https://www.googleapis.com/auth/youtube.upload'];
   const C = CONFIG, $ = i => document.getElementById(i), say = t => { $('st').textContent = t; };
   const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  let used = false;
+  let used = false, saved = false;
   const ask = cb => {
     const c = google.accounts.oauth2.initTokenClient({
       client_id: C.clientId, scope: SCOPES.join(' '), include_granted_scopes: false, prompt: 'select_account',
@@ -42,12 +42,20 @@
     const u = s.headers.get('Location');
     if (!s.ok || !u || !u.startsWith(API + '/upload/youtube/v3/videos?')) throw 0;
     $('ou').value = await seal(JSON.stringify({ session: u, bytes: C.bytes, made: Date.now() }));
-    say('PRONTO: canal conferido e pedido de envio privado preparado. Pode avisar o Claude.');
+    $('dl').disabled = false;
+    say('PRONTO: canal conferido e pedido de envio privado preparado. Clique em "Baixar pedido cifrado" e salve em D:\\1 - Cozy Rain.');
   };
   addEventListener('DOMContentLoaded', async () => {
     $('ti').textContent = C.video.snippet.title;
     $('di').textContent = [...new Uint8Array(await crypto.subtle.digest('SHA-256', un(C.cloudKey)))].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
     $('go').onclick = () => { say('Aguardando a janela do Google...'); ask(prepare); };
+    $('dl').onclick = () => {
+      // Only the sealed envelope is written, straight from this page to the owner's disk.
+      const u = URL.createObjectURL(new Blob([$('ou').value], { type: 'text/plain' })), a = document.createElement('a');
+      a.href = u; a.download = 'pedido.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); saved = true;
+      say('Baixado: pedido.txt. Se não foi para D:\\1 - Cozy Rain, mova o arquivo para lá.');
+    };
+    addEventListener('beforeunload', e => { if (used && !saved) e.preventDefault(); });
     $('rv').onclick = () => { say('Aguardando a janela do Google...'); ask(async r => say(await revoke(r.access_token) ? 'Acesso revogado no Google.' : 'Não confirmado. Revogue em myaccount.google.com/permissions.')); };
   });
 })();
