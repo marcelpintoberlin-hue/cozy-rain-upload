@@ -32,15 +32,16 @@ h1{font-size:2rem;line-height:1.2;margin:1.75rem 0 .5rem;font-weight:600}h2{font
 <h2>Storage and protection</h2>
 <ul>
 <li>The tool has no user database.</li>
-<li>The client secret and any lasting authorization are meant to stay on the owner's own computer and are not placed on this website or in its public repository.</li>
-<li>For an upload, a temporary access of about one hour is encrypted before it leaves the owner's computer.</li>
+<li>The owner authorizes the tool on Google's own screen, in the browser. The access token stays in that browser page's memory, is sent only to Google, and is gone when the page is closed. The tool does not store it and does not receive a lasting refresh token.</li>
+<li>For each video, the page asks YouTube for an upload address that works for that one private video. The address is encrypted in the browser, and only the owner's private cloud workspace can open it.</li>
+<li>No secret, token or upload address is placed on this website or in its public repository.</li>
 <li>Video IDs and upload results may be kept in the owner's private work notes. Other data received from the YouTube API is not kept for more than 30 days.</li>
 </ul>
 <h2>Sharing</h2>
 <p>The data is not sold. It is processed by two providers so that the tool can work:</p>
 <ul>
 <li>Google and YouTube, which receive the videos and their details;</li>
-<li>Anthropic, whose AI assistant Claude helps the owner to run the tool in a private cloud workspace. That workspace handles the video files, their details, upload results and the temporary access, under the <a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a> and the owner's account settings.</li>
+<li>Anthropic, whose AI assistant Claude helps the owner to run the tool in a private cloud workspace. That workspace handles the video files, their details, the encrypted upload address and upload results, but not the access token, under the <a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a> and the owner's account settings.</li>
 </ul>
 <h2>Withdrawing access and deleting data</h2>
 <p>The owner can withdraw access at any time in the <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Data stored by the tool is deleted within 7 days of a deletion request, and within 30 days after access is withdrawn in Google's settings. Deleting it does not delete videos on YouTube.</p>

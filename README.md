@@ -1,3 +1,5 @@
 # Cozy Rain Upload: public pages
 
-This repository only contains the public home page, privacy policy and terms of service for Cozy Rain Upload. It contains no application code and no credentials.
+Public home page, privacy policy, terms of service and the owner authorization page for Cozy Rain Upload.
+
+The repository contains only public values: an OAuth client ID and a public encryption key. It contains no secrets, tokens or upload addresses.
